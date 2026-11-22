@@ -68,7 +68,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 642fd22a5645db348982ae991945fc2f, type: 2}
-  - {fileID: 2100000, guid: b5a153663378b73439a7281c4cc9a301, type: 2}
+  - {fileID: 2100000, guid: 9f767ebc5131637488086f9cd28a08ba, type: 2}
   - {fileID: 2100000, guid: ebc8811ec083fe74bbf96e579b1465a6, type: 2}
   - {fileID: 2100000, guid: 01dc963ac3034ee4b973d1112e31dbf2, type: 2}
   m_StaticBatchInfo:
@@ -92,6 +92,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!64 &1807082471250860564
 MeshCollider:
