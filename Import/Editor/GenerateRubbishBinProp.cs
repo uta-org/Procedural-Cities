@@ -4,21 +4,20 @@ using UnityEngine;
 /// <summary>
 /// Rebuilds the interior "rubbish_bin" prop with more visual detail (base ring,
 /// ribbed body, rim, lid, handle knob instead of a plain octagon + flat lid).
-/// CityManager's "_furniturePrefabs" array (JobScene.unity) already references
+/// MainScene's CityManager decoration prefabs reference
 /// Import/Models/LowPoly/LowPoly_RubbishBin.prefab by GUID, so this overwrites
 /// that prefab's contents IN PLACE (same path, same .meta/GUID) — the existing
-/// scene reference picks up the new look with no scene edit needed. Also
-/// deploys a copy to Resources/Prefabs/AssetContents so the
-/// DecorationSpawner.LoadPrefabFromResources fallback path (used if the
-/// Inspector-array reference is ever broken) resolves to the same look rather
-/// than InteriorStreamingManager's placeholder Cube.
+/// scene reference picks up the new look with no scene edit needed.
+/// It used to save a second copy, Resources/Prefabs/AssetContents/RubbishBin.prefab,
+/// for a DecorationSpawner fallback that no longer exists (one prefab per
+/// placement name, 2026-10-13); that duplicate was deleted on 2026-12-08
+/// (Asset Store guideline 2.1.c, redundant files).
 /// Menu: Tools / Procedural Cities / Generate RubbishBin Prop
 /// </summary>
 public static class GenerateRubbishBinProp
 {
     private const string PkgRoot = "Packages/dev.z3nth10n.proceduralcities.import";
     private const string LivePrefabPath = PkgRoot + "/Models/LowPoly/LowPoly_RubbishBin.prefab";
-    private const string PrefabDir = PkgRoot + "/Resources/Prefabs/AssetContents";
     private const string MatDir = PkgRoot + "/Models/LowPoly/Materials";
 
     // Menu entry off at the owner's request (P144): call the method from code to regenerate the asset.
@@ -37,16 +36,7 @@ public static class GenerateRubbishBinProp
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
         var newGuid = AssetDatabase.AssetPathToGUID(LivePrefabPath);
-
-        var resourcesRoot = BuildHierarchy("RubbishBin", matBody, matTrim);
-        PrefabUtility.SaveAsPrefabAsset(resourcesRoot, $"{PrefabDir}/RubbishBin.prefab", out var resSuccess);
-        Object.DestroyImmediate(resourcesRoot);
-
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
-        Debug.Log(
-            $"[GenerateRubbishBinProp] live save={liveSuccess} guid {oldGuid}->{newGuid} " +
-            $"resources save={resSuccess} paths: {LivePrefabPath} , {PrefabDir}/RubbishBin.prefab");
+        Debug.Log($"[GenerateRubbishBinProp] save={liveSuccess} guid {oldGuid}->{newGuid} path: {LivePrefabPath}");
     }
 
     private static GameObject BuildHierarchy(string rootName, Material matBody, Material matTrim)
