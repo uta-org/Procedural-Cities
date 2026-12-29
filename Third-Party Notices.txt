@@ -1,0 +1,22 @@
+THIRD-PARTY NOTICES: props of Procedural Cities
+===============================================
+
+The models, meshes and materials of this package are the publisher's own: built by the project's generators from boxes, cylinders and
+cones in code. 60 of the prefabs no longer have their generator; they were audited in the README of the repository (November 2026).
+Procedural Cities, the project that the repository comes from, is by Tobias Elinder (MIT License, LICENSE.txt).
+
+Textures
+--------
+Textures/LowPoly: PBR sets of ambientCG (https://ambientcg.com), Creative Commons CC0 1.0, tinted by each material:
+  Wood051, Wood049, Wood066, Wood058, Metal032, Metal049A, Metal048A, Fabric030, Fabric061, Fabric066, Concrete034, Concrete042A,
+  Tiles107, Tiles074, Plastic006, Plastic010, Ground037, Bark012.
+
+Models/LowPoly/Textures/Paintings: crops of artworks in the public domain (made before 1930, by authors who died more than 70 years ago),
+from photographs on Wikimedia Commons: Van Gogh (The Starry Night, Sunflowers), Hokusai (The Great Wave off Kanagawa, Fine Wind, Clear Morning,
+Kirifuri Waterfall), Monet (Impression, Sunrise; Water Lilies), Hiroshige (a landscape print, Plum Garden), Turner (The Fighting
+Temeraire), Klimt (The Kiss, Farm Garden), Vermeer (Girl with a Pearl Earring), Mucha (The Seasons), Korin (Irises), Friedrich (The Monk
+by the Sea), Bierstadt (Among the Sierra Nevada), Bruegel (The Hunters in the Snow), Moran (The Grand Canyon of the Yellowstone).
+
+Textures/Litter/LitterAtlas.png: ambientCG Cardboard004, Cardboard001, Paper003, Foil003, Plastic013A, Plastic012A, Rubber004, Fabric036
+and Wood051 (CC0 1.0), and two newspaper front pages in the public domain from Wikimedia Commons: Il Secolo, 17 April 1912, and The Times
+Dispatch, 16 April 1912.
